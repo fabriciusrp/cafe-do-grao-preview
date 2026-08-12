@@ -1,0 +1,6 @@
+/* Café do Grão webfonts.
+   SUBSTITUTION NOTE: no font binaries were supplied with the brand assets.
+   Petrona (display serif) and Karla (UI sans) are the closest Google Fonts
+   matches to the wordmark's warm slab-serif and its letterspaced sans subtitle.
+   Swap these for the real files when they are available. */
+@import url("https://fonts.googleapis.com/css2?family=Petrona:ital,wght@0,400..800;1,400..700&family=Karla:ital,wght@0,300..800;1,300..700&display=swap");

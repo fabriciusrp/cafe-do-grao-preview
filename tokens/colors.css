@@ -1,0 +1,58 @@
+:root{
+/* --- Base ramps (sampled from the Café do Grão mark and brand photography) --- */
+--green-900:#10261b;--green-800:#1a3524;--green-700:#24402f;--green-600:#37563f;--green-400:#6d8874;--green-200:#b7c8ba;
+--terracotta-800:#5e2a13;--terracotta-700:#6f331a;--terracotta-600:#813d1f;--terracotta-500:#9e4e2a;--terracotta-400:#bb6b45;--terracotta-200:#e0b9a3;
+--olive-700:#5e5019;--olive-600:#7c6b25;--olive-400:#a8963f;
+--copper-600:#9a5f26;--copper-500:#b87333;--copper-300:#d9a566;
+--sand-300:#d8bf98;--sand-200:#e4cfac;--sand-100:#efe1c8;--cream-50:#f8f1e4;--cream-25:#fdf9f1;
+--espresso-900:#14100c;--espresso-800:#241b14;--espresso-700:#3b2d21;--espresso-500:#6b5644;--espresso-300:#a08d7c;
+--white:#ffffff;
+--berry-600:#7a2e3a;--leaf-600:#3f6b3a;--amber-600:#a8701a;
+
+/* --- Semantic: surfaces --- */
+--surface-page:var(--cream-50);
+--surface-raised:var(--cream-25);
+--surface-card:var(--white);
+--surface-sunken:var(--sand-100);
+--surface-inverse:var(--green-900);
+--surface-accent:var(--terracotta-600);
+--surface-muted:var(--sand-200);
+--surface-overlay:rgba(20,16,12,.62);
+
+/* --- Semantic: text --- */
+--text-strong:var(--espresso-900);
+--text-body:var(--espresso-700);
+--text-muted:var(--espresso-500);
+--text-subtle:var(--espresso-300);
+--text-on-dark:var(--cream-50);
+--text-on-dark-muted:rgba(248,241,228,.68);
+--text-on-accent:var(--cream-50);
+--text-brand:var(--green-900);
+--text-accent:var(--terracotta-600);
+--text-link:var(--terracotta-600);
+--text-link-hover:var(--terracotta-800);
+
+/* --- Semantic: lines --- */
+--border-hairline:rgba(59,45,33,.14);
+--border-default:rgba(59,45,33,.22);
+--border-strong:var(--espresso-700);
+--border-accent:var(--terracotta-600);
+--border-on-dark:rgba(248,241,228,.22);
+
+/* --- Semantic: interactive --- */
+--action-primary:var(--green-900);
+--action-primary-hover:var(--green-700);
+--action-primary-press:var(--espresso-900);
+--action-accent:var(--terracotta-600);
+--action-accent-hover:var(--terracotta-700);
+--action-accent-press:var(--terracotta-800);
+--action-quiet-hover:rgba(129,61,31,.08);
+--focus-ring:var(--copper-500);
+
+/* --- Semantic: status --- */
+--status-success:var(--leaf-600);
+--status-warning:var(--amber-600);
+--status-danger:var(--berry-600);
+--status-info:var(--green-600);
+--status-success-bg:#e8efe4;--status-warning-bg:#f7ecd6;--status-danger-bg:#f3e2e3;--status-info-bg:#e6ece7;
+}

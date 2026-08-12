@@ -1,0 +1,35 @@
+:root{
+--font-display:"Petrona","Iowan Old Style",Georgia,serif;
+--font-sans:"Karla","Helvetica Neue",Helvetica,sans-serif;
+--font-body:var(--font-sans);
+
+--fs-display-xl:clamp(3.25rem,6vw,5rem); /* @kind font */
+--fs-display-l:clamp(2.5rem,4.4vw,3.5rem); /* @kind font */
+--fs-display-m:2.25rem; /* @kind font */
+--fs-title-l:1.75rem; /* @kind font */
+--fs-title-m:1.375rem; /* @kind font */
+--fs-title-s:1.125rem; /* @kind font */
+--fs-body-l:1.0625rem; /* @kind font */
+--fs-body-m:0.9375rem; /* @kind font */
+--fs-body-s:0.8125rem; /* @kind font */
+--fs-label:0.75rem; /* @kind font */
+--fs-micro:0.6875rem; /* @kind font */
+
+--lh-tight:1.06; /* @kind other */
+--lh-snug:1.22; /* @kind other */
+--lh-normal:1.5; /* @kind other */
+--lh-relaxed:1.65; /* @kind other */
+
+--fw-light:300; /* @kind font */
+--fw-regular:400; /* @kind font */
+--fw-medium:500; /* @kind font */
+--fw-semibold:600; /* @kind font */
+--fw-bold:700; /* @kind font */
+--fw-black:800; /* @kind font */
+
+--ls-display:-0.02em; /* @kind other */
+--ls-title:-0.01em; /* @kind other */
+--ls-body:0em; /* @kind other */
+--ls-label:0.08em; /* @kind other */
+--ls-eyebrow:0.18em; /* @kind other */
+}

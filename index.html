@@ -1,0 +1,665 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Café do Grão — Cafeteria e Conveniência | Floradas de São José, SJC</title>
+<meta name="description" content="Café especial moído na hora, em pequenas levas, na Av. Cidade Jardim, Floradas de São José, São José dos Campos. Grãos com origem e data de torra, cardápio no balcão e pedido pelo WhatsApp.">
+<meta name="theme-color" content="#10261b">
+
+<meta property="og:type" content="website">
+<meta property="og:title" content="Café do Grão — Cafeteria e Conveniência">
+<meta property="og:description" content="Grãos com origem e data de torra, preparados no balcão. Abre às 7h, todos os dias.">
+<meta property="og:image" content="assets/hero-poster.jpg">
+<meta property="og:locale" content="pt_BR">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="styles.css">
+
+<style>
+/* ==========================================================================
+   Café do Grão — site institucional
+   Toda cor, tipo, espaço, raio, sombra e duração vem de tokens/ (design system).
+   Nenhum valor cru fora dos tokens, exceto geometria de layout.
+   ========================================================================== */
+
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  background:var(--surface-page);
+  color:var(--text-body);
+  font-family:var(--font-sans);
+  font-size:var(--fs-body-m);
+  line-height:var(--lh-normal);
+  -webkit-font-smoothing:antialiased;
+}
+img,video{display:block;max-width:100%}
+a{color:var(--text-link);text-decoration:none;transition:var(--transition-control)}
+a:hover{color:var(--text-link-hover)}
+:focus-visible{outline:none;box-shadow:0 0 0 3px rgba(184,115,51,.28);border-radius:var(--radius-sm)}
+
+/* --- Escala tipográfica ---------------------------------------------------- */
+.display{
+  font-family:var(--font-display);font-weight:var(--fw-bold);
+  font-size:var(--fs-display-xl);line-height:var(--lh-tight);
+  letter-spacing:var(--ls-display);margin:0;
+}
+.title-l,.title-m,.title-s{
+  font-family:var(--font-display);font-weight:var(--fw-bold);
+  line-height:var(--lh-snug);letter-spacing:var(--ls-title);margin:0;
+  color:var(--text-brand);
+}
+.title-l{font-size:var(--fs-display-l)}
+.title-m{font-size:var(--fs-title-l)}
+.title-s{font-size:var(--fs-title-m)}
+.eyebrow{
+  display:inline-block;font-family:var(--font-sans);font-size:var(--fs-label);
+  font-weight:var(--fw-bold);letter-spacing:var(--ls-eyebrow);text-transform:uppercase;
+  color:var(--text-accent);margin:0 0 var(--space-4);
+}
+.eyebrow--dark{color:var(--copper-300)}
+.lede{
+  font-size:var(--fs-body-l);line-height:var(--lh-relaxed);
+  color:var(--text-muted);margin:var(--space-5) 0 0;max-width:56ch;
+}
+p{margin:0}
+
+/* --- Layout ---------------------------------------------------------------- */
+.wrap{max-width:var(--container-max);margin:0 auto;padding-inline:var(--space-6)}
+.section{padding-block:var(--space-20)}
+.section--sunken{background:var(--surface-sunken)}
+.section--dark{background:var(--green-900)}
+.grid{display:grid;gap:var(--space-6)}
+@media (min-width:900px){
+  .wrap{padding-inline:var(--space-8)}
+  .section{padding-block:var(--space-24)}
+  .grid--3{grid-template-columns:repeat(3,1fr)}
+  .grid--2{grid-template-columns:1fr 1fr;gap:var(--space-16)}
+  .grid--split{grid-template-columns:1.05fr .95fr;gap:var(--space-16)}
+}
+
+/* --- Botões ---------------------------------------------------------------- */
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:var(--space-2);
+  height:var(--control-h-md);padding-inline:var(--space-6);
+  border:1px solid transparent;border-radius:var(--radius-pill);
+  font-family:var(--font-sans);font-size:var(--fs-label);font-weight:var(--fw-bold);
+  letter-spacing:var(--ls-label);text-transform:uppercase;
+  cursor:pointer;transition:var(--transition-control);white-space:nowrap;
+}
+.btn--lg{height:var(--control-h-lg);padding-inline:var(--space-8)}
+.btn--sm{height:var(--control-h-sm);padding-inline:var(--space-5)}
+.btn:active{transform:scale(.978)}
+.btn--primary{background:var(--action-primary);color:var(--text-on-dark)}
+.btn--primary:hover{background:var(--action-primary-hover);color:var(--text-on-dark)}
+.btn--primary:active{background:var(--action-primary-press)}
+.btn--accent{background:var(--action-accent);color:var(--text-on-accent)}
+.btn--accent:hover{background:var(--action-accent-hover);color:var(--text-on-accent)}
+.btn--accent:active{background:var(--action-accent-press)}
+.btn--secondary{background:transparent;color:var(--text-brand);border-color:var(--border-default)}
+.btn--secondary:hover{background:var(--action-quiet-hover);border-color:var(--border-accent);color:var(--text-accent)}
+.btn--inverse{background:transparent;color:var(--text-on-dark);border-color:var(--border-on-dark)}
+.btn--inverse:hover{background:rgba(248,241,228,.1);color:var(--text-on-dark);border-color:var(--cream-50)}
+.btn--full{width:100%}
+
+/* --- Header ---------------------------------------------------------------- */
+.header{
+  position:sticky;top:0;z-index:50;
+  background:rgba(248,241,228,.88);
+  -webkit-backdrop-filter:var(--blur-panel);backdrop-filter:var(--blur-panel);
+  border-bottom:1px solid var(--border-hairline);
+}
+.header__inner{display:flex;align-items:center;justify-content:space-between;gap:var(--space-6);height:72px}
+.lockup{display:flex;align-items:center;gap:var(--space-3)}
+.lockup img{width:40px;height:40px;border-radius:var(--radius-circle);object-fit:cover;flex:none}
+.lockup__name{
+  font-family:var(--font-display);font-weight:var(--fw-bold);font-size:var(--fs-title-s);
+  letter-spacing:var(--ls-title);color:var(--text-brand);line-height:1.15;
+}
+.lockup__tag{
+  display:block;font-family:var(--font-sans);font-size:var(--fs-micro);font-weight:var(--fw-bold);
+  letter-spacing:var(--ls-eyebrow);text-transform:uppercase;color:var(--text-muted);
+}
+.nav{display:none;gap:var(--space-6)}
+.nav a{
+  font-size:var(--fs-body-m);font-weight:var(--fw-medium);color:var(--text-body);
+  padding-block:var(--space-2);border-bottom:2px solid transparent;
+}
+.nav a:hover{color:var(--text-accent);border-color:var(--border-accent)}
+@media (min-width:900px){.nav{display:flex}}
+/* No celular o cabeçalho fica com marca + ação curta; a tagline e o rótulo longo saem. */
+.header__cta-long{display:none}
+@media (min-width:560px){
+  .header__cta-long{display:inline}
+  .header__cta-short{display:none}
+}
+@media (max-width:559px){
+  .header .lockup__tag{display:none}
+  .header__inner{height:64px}
+}
+
+/* --- Hero em vídeo --------------------------------------------------------- */
+.hero{position:relative;min-height:88vh;display:flex;align-items:flex-end;overflow:hidden;background:var(--espresso-900)}
+.hero__video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center}
+.hero__scrim{position:absolute;inset:0;background:var(--scrim-bottom)}
+.hero__scrim--top{background:var(--scrim-top)}
+.hero__content{position:relative;width:100%;padding-block:var(--space-20) var(--space-16)}
+.hero .display{color:var(--cream-50);max-width:15ch}
+.hero .lede{color:var(--text-on-dark-muted);max-width:48ch}
+.hero__ctas{display:flex;flex-wrap:wrap;gap:var(--space-3);margin-top:var(--space-8)}
+@media (min-width:900px){
+  .hero__content{padding-block:var(--space-32) var(--space-20)}
+}
+
+/* Barra de fatos, colada na base do hero */
+.facts{background:var(--espresso-900);border-top:1px solid rgba(248,241,228,.12)}
+.facts__grid{display:grid;grid-template-columns:1fr;gap:var(--space-5);padding-block:var(--space-6)}
+.fact{display:flex;align-items:center;gap:var(--space-3);color:var(--text-on-dark)}
+.fact svg{color:var(--copper-300);flex:none}
+.fact span{font-size:var(--fs-body-m)}
+@media (min-width:760px){.facts__grid{grid-template-columns:repeat(3,1fr)}}
+
+/* --- Cabeçalho de seção ---------------------------------------------------- */
+.sec-head{max-width:var(--container-narrow)}
+.sec-head .lede{margin-top:var(--space-4)}
+
+/* --- Cards ----------------------------------------------------------------- */
+.card{
+  background:var(--surface-card);border:1px solid var(--border-hairline);
+  border-radius:var(--radius-lg);box-shadow:var(--shadow-xs);overflow:hidden;
+  transition:transform var(--dur-base) var(--ease-out),box-shadow var(--dur-base) var(--ease-out);
+}
+.card--interactive:hover{transform:translateY(-2px);box-shadow:var(--shadow-lg)}
+.card__img{width:100%;height:200px;object-fit:cover}
+.card__body{padding:var(--space-6)}
+.card__body .lede{font-size:var(--fs-body-m);margin-top:var(--space-3)}
+.card--raised{box-shadow:var(--shadow-md)}
+.card--featured{border-color:var(--terracotta-600)}
+
+/* --- Badges ---------------------------------------------------------------- */
+.badge{
+  display:inline-flex;align-items:center;gap:var(--space-1);
+  height:24px;padding-inline:var(--space-3);border-radius:var(--radius-pill);
+  font-size:var(--fs-micro);font-weight:var(--fw-bold);letter-spacing:var(--ls-label);
+  text-transform:uppercase;
+}
+.badge--accent{background:rgba(129,61,31,.1);color:var(--terracotta-600)}
+
+/* --- Ritual (passos numerados) --------------------------------------------- */
+.steps{display:flex;flex-direction:column;gap:var(--space-8);margin-top:var(--space-10)}
+.step{display:flex;gap:var(--space-5);align-items:flex-start}
+.step__num{
+  flex:none;font-family:var(--font-display);font-weight:var(--fw-bold);
+  font-size:var(--fs-title-l);color:var(--terracotta-600);line-height:1;
+  font-variant-numeric:tabular-nums;padding-top:2px;
+}
+.step__body h3{margin:0 0 var(--space-2)}
+.step__body p{font-size:var(--fs-body-m);line-height:var(--lh-relaxed);color:var(--text-muted)}
+.photo-block{border-radius:var(--radius-xl);overflow:hidden;box-shadow:var(--shadow-md);height:100%;min-height:340px}
+.photo-block img{width:100%;height:100%;object-fit:cover}
+
+/* --- Cardápio -------------------------------------------------------------- */
+.menu-item{display:flex;align-items:baseline;gap:var(--space-3);padding-block:var(--space-4);border-bottom:1px solid var(--border-on-dark)}
+.menu-item__name{
+  font-family:var(--font-display);font-weight:var(--fw-semibold);font-size:var(--fs-title-s);
+  color:var(--cream-50);letter-spacing:var(--ls-title);flex:none;
+}
+.menu-item__desc{
+  display:block;font-family:var(--font-sans);font-size:var(--fs-body-s);
+  font-weight:var(--fw-regular);letter-spacing:0;color:var(--text-on-dark-muted);margin-top:2px;
+}
+.menu-item__leader{flex:1;border-bottom:1px dotted rgba(248,241,228,.3);transform:translateY(-4px)}
+.menu-item__price{
+  font-family:var(--font-sans);font-size:var(--fs-body-l);font-weight:var(--fw-bold);
+  color:var(--cream-50);font-variant-numeric:tabular-nums;flex:none;text-align:right;
+}
+.menu-item__note{
+  display:block;font-size:var(--fs-micro);font-weight:var(--fw-medium);
+  color:var(--text-on-dark-muted);text-align:right;margin-top:2px;
+}
+
+/* --- Cartão fidelidade ----------------------------------------------------- */
+.stamp-card{background:var(--surface-card);border-radius:var(--radius-lg);padding:var(--space-8);box-shadow:var(--shadow-lg)}
+.stamps{display:grid;grid-template-columns:repeat(5,1fr);gap:var(--space-3);margin-block:var(--space-6)}
+.stamp{
+  aspect-ratio:1;border-radius:var(--radius-circle);
+  border:1px solid var(--border-hairline);background:var(--surface-sunken);
+  display:flex;align-items:center;justify-content:center;color:var(--text-subtle);
+  transition:background-color var(--dur-base) var(--ease-out),color var(--dur-base) var(--ease-out),border-color var(--dur-base) var(--ease-out);
+}
+.stamp--filled{background:var(--green-900);border-color:var(--green-900);color:var(--copper-300)}
+
+/* --- Preço (assinatura) ---------------------------------------------------- */
+.price{display:flex;align-items:baseline;gap:var(--space-1)}
+.price__value{
+  font-family:var(--font-display);font-weight:var(--fw-bold);font-size:var(--fs-display-m);
+  color:var(--text-strong);font-variant-numeric:tabular-nums;letter-spacing:var(--ls-title);
+}
+.price__unit{font-size:var(--fs-body-m);color:var(--text-muted)}
+.plan{display:flex;flex-direction:column;gap:var(--space-4);height:100%}
+.plan__head{display:flex;align-items:center;justify-content:space-between;gap:var(--space-3)}
+.plan .btn{margin-top:auto}
+
+/* --- Visite ---------------------------------------------------------------- */
+.info-list{display:flex;flex-direction:column;gap:var(--space-4);margin-top:var(--space-8)}
+.info{display:flex;gap:var(--space-4);align-items:flex-start}
+.info svg{color:var(--terracotta-600);flex:none;margin-top:3px}
+.info__label{
+  font-size:var(--fs-micro);font-weight:var(--fw-bold);letter-spacing:var(--ls-label);
+  text-transform:uppercase;color:var(--text-muted);
+}
+.info__value{font-size:var(--fs-body-l);color:var(--text-body);margin-top:2px}
+.divider{height:1px;background:var(--border-hairline);border:0;margin-block:var(--space-8)}
+.field__label{
+  display:block;font-size:var(--fs-label);font-weight:var(--fw-bold);letter-spacing:var(--ls-label);
+  text-transform:uppercase;color:var(--text-body);margin-bottom:var(--space-3);
+}
+.field__row{display:flex;gap:var(--space-2);flex-wrap:wrap}
+.input{
+  flex:1;min-width:180px;height:var(--control-h-md);padding-inline:var(--space-4);
+  border:1px solid var(--border-default);border-radius:var(--radius-sm);
+  background:var(--surface-card);color:var(--text-body);
+  font-family:var(--font-sans);font-size:var(--fs-body-m);transition:var(--transition-control);
+}
+.input::placeholder{color:var(--text-subtle)}
+.input:focus{outline:none;border-color:var(--border-accent);box-shadow:0 0 0 3px rgba(184,115,51,.28)}
+.field__hint{font-size:var(--fs-body-s);color:var(--text-muted);margin-top:var(--space-3)}
+
+/* --- Footer ---------------------------------------------------------------- */
+.footer{background:var(--espresso-900);color:var(--text-on-dark)}
+.footer__inner{display:flex;justify-content:space-between;align-items:center;gap:var(--space-8);flex-wrap:wrap;padding-block:var(--space-12)}
+.footer .lockup img{width:48px;height:48px}
+.footer .lockup__name{color:var(--cream-50)}
+.footer .lockup__tag{color:var(--text-on-dark-muted)}
+.footer__meta{display:flex;align-items:center;gap:var(--space-5)}
+.footer__meta a{color:var(--copper-300)}
+.footer__meta a:hover{color:var(--cream-50)}
+.footer__copy{font-size:var(--fs-body-s);color:var(--text-on-dark-muted)}
+
+/* --- Acessibilidade -------------------------------------------------------- */
+.skip{
+  position:absolute;left:var(--space-4);top:-100px;z-index:60;
+  background:var(--surface-card);color:var(--text-strong);
+  padding:var(--space-3) var(--space-5);border-radius:var(--radius-sm);
+  font-size:var(--fs-body-m);font-weight:var(--fw-bold);
+}
+.skip:focus{top:var(--space-4)}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation-duration:.01ms !important;transition-duration:.01ms !important}
+}
+</style>
+</head>
+<body>
+
+<a class="skip" href="#conteudo">Pular para o conteúdo</a>
+
+<!-- ===================== HEADER ===================== -->
+<header class="header">
+  <div class="wrap header__inner">
+    <a class="lockup" href="#topo" aria-label="Café do Grão — início">
+      <img src="assets/logo-primary.jpg" alt="" width="40" height="40">
+      <span>
+        <span class="lockup__name">Café do Grão</span>
+        <span class="lockup__tag">Cafeteria e conveniência</span>
+      </span>
+    </a>
+    <nav class="nav" aria-label="Principal">
+      <a href="#cardapio">Cardápio</a>
+      <a href="#ritual">O ritual</a>
+      <a href="#graos">Grãos</a>
+      <a href="#visite">Visite</a>
+    </nav>
+    <a class="btn btn--accent btn--sm"
+       href="https://wa.me/5512996304191?text=Ol%C3%A1%21%20Vim%20pelo%20site%20do%20Caf%C3%A9%20do%20Gr%C3%A3o."
+       target="_blank" rel="noopener">
+      <i data-lucide="message-circle" aria-hidden="true"></i><span class="header__cta-long">Pedir no WhatsApp</span><span class="header__cta-short">Pedir</span>
+    </a>
+  </div>
+</header>
+
+<main id="conteudo">
+
+<!-- ===================== HERO EM VÍDEO ===================== -->
+<section class="hero" id="topo">
+  <video class="hero__video" id="heroVideo"
+         autoplay muted loop playsinline preload="metadata"
+         poster="assets/hero-poster.jpg"
+         aria-label="Café sendo moído, coado e servido no balcão do Café do Grão">
+    <source src="assets/hero-loop-mobile.mp4" type="video/mp4" media="(max-width:720px)">
+    <source src="assets/hero-loop.webm" type="video/webm">
+    <source src="assets/hero-loop.mp4" type="video/mp4">
+  </video>
+  <div class="hero__scrim hero__scrim--top" aria-hidden="true"></div>
+  <div class="hero__scrim" aria-hidden="true"></div>
+
+  <div class="wrap hero__content">
+    <span class="eyebrow eyebrow--dark">Av. Cidade Jardim · Floradas de São José</span>
+    <h1 class="display">Café coado na hora, na esquina de casa</h1>
+    <p class="lede">Grãos com origem e data de torra, moídos e preparados no balcão em pequenas levas. Abre às 7h, todos os dias.</p>
+    <div class="hero__ctas">
+      <a class="btn btn--accent btn--lg" href="#cardapio">
+        <i data-lucide="coffee" aria-hidden="true"></i>Ver o cardápio
+      </a>
+      <a class="btn btn--inverse btn--lg" href="#visite">Como chegar</a>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== FATOS ===================== -->
+<section class="facts" aria-label="Destaques da casa">
+  <div class="wrap facts__grid">
+    <div class="fact">
+      <i data-lucide="star" aria-hidden="true"></i>
+      <span>Nota 5,0 no Google, 49 avaliações</span>
+    </div>
+    <div class="fact">
+      <i data-lucide="clock" aria-hidden="true"></i>
+      <span>Levas novas ao longo do dia inteiro</span>
+    </div>
+    <div class="fact">
+      <i data-lucide="shopping-bag" aria-hidden="true"></i>
+      <span>Peça pelo WhatsApp e retire no balcão</span>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== DESTAQUES ===================== -->
+<section class="section">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">A casa</span>
+      <h2 class="title-l">Três motivos para subir a rua</h2>
+      <p class="lede">Cafeteria e conveniência no mesmo balcão: consumo no local, grãos para levar e pedido antecipado.</p>
+    </div>
+
+    <div class="grid grid--3" style="margin-top:var(--space-12)">
+      <article class="card card--interactive">
+        <img class="card__img" src="assets/cafe-do-grao-05-ritual-hands.png" alt="Mãos coando café em método filtrado">
+        <div class="card__body">
+          <span class="eyebrow">No copo</span>
+          <h3 class="title-s">Métodos filtrados</h3>
+          <p class="lede">V60, prensa e cold brew feitos por grão único, com nota de prova na etiqueta.</p>
+        </div>
+      </article>
+
+      <article class="card card--interactive">
+        <img class="card__img" src="assets/cafe-do-grao-03-origin-detail.png" alt="Detalhe dos grãos de café torrados">
+        <div class="card__body">
+          <span class="eyebrow">Para levar</span>
+          <h3 class="title-s">Grãos da semana</h3>
+          <p class="lede">Pacotes de 250 g torrados há menos de sete dias, moídos como você preferir.</p>
+        </div>
+      </article>
+
+      <article class="card card--interactive">
+        <img class="card__img" src="assets/cafe-do-grao-08-final-state.png" alt="Xícara pronta sobre o balcão">
+        <div class="card__body">
+          <span class="eyebrow">Conveniência</span>
+          <h3 class="title-s">Pedido pelo WhatsApp</h3>
+          <p class="lede">Peça do prédio e retire pronto no balcão. Sem taxa, sem app.</p>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== O RITUAL ===================== -->
+<section class="section section--sunken" id="ritual">
+  <div class="wrap grid grid--split" style="align-items:center">
+    <div>
+      <span class="eyebrow">No balcão</span>
+      <h2 class="title-l">O ritual, do grão à xícara</h2>
+      <p class="lede">Nada fica pronto esperando. A gente mói, coa e serve na frente de quem pediu.</p>
+
+      <div class="steps">
+        <div class="step">
+          <span class="step__num">01</span>
+          <div class="step__body">
+            <h3 class="title-s">Moagem na hora</h3>
+            <p>Os grãos são moídos segundos antes do preparo, na espessura certa para o método escolhido.</p>
+          </div>
+        </div>
+        <div class="step">
+          <span class="step__num">02</span>
+          <div class="step__body">
+            <h3 class="title-s">Infusão a 92 °C</h3>
+            <p>Água em espiral, tempo cronometrado. É o que mantém a acidez equilibrada e o corpo redondo.</p>
+          </div>
+        </div>
+        <div class="step">
+          <span class="step__num">03</span>
+          <div class="step__body">
+            <h3 class="title-s">Servido fumegante</h3>
+            <p>Direto para o balcão, em cerâmica que segura o calor. Nunca requentado, nunca de garrafa.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="photo-block">
+      <img src="assets/cafe-do-grao-06-transform-mid.png" alt="Água quente encontrando o café moído no filtro">
+    </div>
+  </div>
+</section>
+
+<!-- ===================== CARDÁPIO ===================== -->
+<section class="section section--dark" id="cardapio">
+  <div class="wrap grid grid--split" style="align-items:start">
+    <div>
+      <span class="eyebrow eyebrow--dark">Cardápio</span>
+      <h2 class="title-l" style="color:var(--cream-50)">O que sai do balcão hoje</h2>
+
+      <div style="margin-top:var(--space-8)">
+        <div class="menu-item">
+          <span class="menu-item__name">Espresso<span class="menu-item__desc">Blend da casa, dose curta</span></span>
+          <span class="menu-item__leader" aria-hidden="true"></span>
+          <span class="menu-item__price">R$ 8,00<span class="menu-item__note">30 ml</span></span>
+        </div>
+        <div class="menu-item">
+          <span class="menu-item__name">Coado V60<span class="menu-item__desc">Grão único, moído na hora</span></span>
+          <span class="menu-item__leader" aria-hidden="true"></span>
+          <span class="menu-item__price">R$ 14,00<span class="menu-item__note">250 ml</span></span>
+        </div>
+        <div class="menu-item">
+          <span class="menu-item__name">Cappuccino<span class="menu-item__desc">Leite texturizado, canela opcional</span></span>
+          <span class="menu-item__leader" aria-hidden="true"></span>
+          <span class="menu-item__price">R$ 13,00<span class="menu-item__note">200 ml</span></span>
+        </div>
+        <div class="menu-item">
+          <span class="menu-item__name">Pão de queijo<span class="menu-item__desc">Assado a cada duas horas</span></span>
+          <span class="menu-item__leader" aria-hidden="true"></span>
+          <span class="menu-item__price">R$ 6,50</span>
+        </div>
+        <div class="menu-item" style="border-bottom:0">
+          <span class="menu-item__name">Cold brew<span class="menu-item__desc">24 h de extração a frio</span></span>
+          <span class="menu-item__leader" aria-hidden="true"></span>
+          <span class="menu-item__price">R$ 16,00<span class="menu-item__note">300 ml</span></span>
+        </div>
+      </div>
+
+      <a class="btn btn--inverse" style="margin-top:var(--space-8)"
+         href="https://wa.me/5512996304191?text=Ol%C3%A1%21%20Queria%20ver%20o%20card%C3%A1pio%20completo."
+         target="_blank" rel="noopener">Cardápio completo</a>
+    </div>
+
+    <div class="stamp-card">
+      <span class="badge badge--accent">Fidelidade</span>
+      <h3 class="title-s" style="margin-top:var(--space-4)">Cartão do Grão</h3>
+      <div class="stamps">
+        <span class="stamp stamp--filled"><i data-lucide="coffee" aria-hidden="true"></i></span>
+        <span class="stamp stamp--filled"><i data-lucide="coffee" aria-hidden="true"></i></span>
+        <span class="stamp stamp--filled"><i data-lucide="coffee" aria-hidden="true"></i></span>
+        <span class="stamp stamp--filled"><i data-lucide="coffee" aria-hidden="true"></i></span>
+        <span class="stamp stamp--filled"><i data-lucide="coffee" aria-hidden="true"></i></span>
+        <span class="stamp stamp--filled"><i data-lucide="coffee" aria-hidden="true"></i></span>
+        <span class="stamp stamp--filled"><i data-lucide="coffee" aria-hidden="true"></i></span>
+        <span class="stamp"></span>
+        <span class="stamp"></span>
+        <span class="stamp"></span>
+      </div>
+      <p class="lede" style="margin-top:0;font-size:var(--fs-body-m)">Faltam 3 cafés para o próximo por nossa conta. Cadastre-se no balcão com o WhatsApp.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== ASSINATURA ===================== -->
+<section class="section" id="graos">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">Clube do Grão</span>
+      <h2 class="title-l">Assinatura de café em grãos</h2>
+      <p class="lede">Você escolhe a frequência e a moagem; a gente separa o lote da semana e avisa no WhatsApp quando estiver pronto.</p>
+    </div>
+
+    <div class="grid grid--3" style="margin-top:var(--space-12)">
+      <article class="card">
+        <div class="card__body plan">
+          <div class="plan__head"><h3 class="title-s">Mensal</h3></div>
+          <p class="price"><span class="price__value">R$ 79,00</span><span class="price__unit">/mês</span></p>
+          <p class="lede" style="margin:0;font-size:var(--fs-body-m)">250 g por mês, retirada na loja.</p>
+          <a class="btn btn--secondary btn--full"
+             href="https://wa.me/5512996304191?text=Quero%20assinar%20o%20plano%20Mensal%20do%20Clube%20do%20Gr%C3%A3o."
+             target="_blank" rel="noopener">Assinar</a>
+        </div>
+      </article>
+
+      <article class="card card--raised card--featured">
+        <div class="card__body plan">
+          <div class="plan__head">
+            <h3 class="title-s">Quinzenal</h3>
+            <span class="badge badge--accent">Mais pedido</span>
+          </div>
+          <p class="price"><span class="price__value">R$ 129,00</span><span class="price__unit">/mês</span></p>
+          <p class="lede" style="margin:0;font-size:var(--fs-body-m)">250 g a cada 15 dias, moagem à sua escolha.</p>
+          <a class="btn btn--accent btn--full"
+             href="https://wa.me/5512996304191?text=Quero%20assinar%20o%20plano%20Quinzenal%20do%20Clube%20do%20Gr%C3%A3o."
+             target="_blank" rel="noopener">Assinar</a>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="card__body plan">
+          <div class="plan__head"><h3 class="title-s">Escritório</h3></div>
+          <p class="price"><span class="price__value">Sob consulta</span></p>
+          <p class="lede" style="margin:0;font-size:var(--fs-body-m)">1 kg por semana para times do Parque Tecnológico.</p>
+          <a class="btn btn--secondary btn--full"
+             href="https://wa.me/5512996304191?text=Quero%20falar%20sobre%20o%20plano%20Escrit%C3%B3rio."
+             target="_blank" rel="noopener">Falar com a gente</a>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== VISITE ===================== -->
+<section class="section section--sunken" id="visite">
+  <div class="wrap grid grid--2" style="align-items:center">
+    <div class="photo-block" style="min-height:380px">
+      <img src="assets/cafe-do-grao-09-environment.png" alt="Balcão e salão do Café do Grão">
+    </div>
+
+    <div>
+      <span class="eyebrow">Visite</span>
+      <h2 class="title-l">Fácil de achar, difícil de esquecer</h2>
+      <p class="lede">Balcão de barista à vista, mesas na janela e tomada em todas elas. Estacionamento na rua.</p>
+
+      <div class="info-list">
+        <div class="info">
+          <i data-lucide="map-pin" aria-hidden="true"></i>
+          <div>
+            <p class="info__label">Endereço</p>
+            <p class="info__value">Av. Cidade Jardim · Floradas de São José, São José dos Campos, SP</p>
+          </div>
+        </div>
+        <div class="info">
+          <i data-lucide="clock" aria-hidden="true"></i>
+          <div>
+            <p class="info__label">Horário</p>
+            <p class="info__value">Seg a sex 7h–19h · Sáb e dom 8h–17h</p>
+          </div>
+        </div>
+        <div class="info">
+          <i data-lucide="star" aria-hidden="true"></i>
+          <div>
+            <p class="info__label">No Google</p>
+            <p class="info__value">Nota 5,0 em 49 avaliações</p>
+          </div>
+        </div>
+        <div class="info">
+          <i data-lucide="phone" aria-hidden="true"></i>
+          <div>
+            <p class="info__label">WhatsApp</p>
+            <p class="info__value"><a href="https://wa.me/5512996304191" target="_blank" rel="noopener">(12) 99630-4191</a></p>
+          </div>
+        </div>
+      </div>
+
+      <hr class="divider">
+
+      <form class="field" onsubmit="return false">
+        <label class="field__label" for="whats">Receba o lote da semana</label>
+        <div class="field__row">
+          <input class="input" id="whats" type="tel" inputmode="tel" placeholder="(12) 90000-0000" autocomplete="tel">
+          <button class="btn btn--primary" type="submit">Quero receber</button>
+        </div>
+        <p class="field__hint">Um WhatsApp por semana. Nada além disso.</p>
+      </form>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- ===================== FOOTER ===================== -->
+<footer class="footer">
+  <div class="wrap footer__inner">
+    <div class="lockup">
+      <img src="assets/logo-primary.jpg" alt="" width="48" height="48">
+      <span>
+        <span class="lockup__name">Café do Grão</span>
+        <span class="lockup__tag">Cafeteria e conveniência</span>
+      </span>
+    </div>
+    <div class="footer__meta">
+      <a href="https://wa.me/5512996304191" target="_blank" rel="noopener" aria-label="WhatsApp"><i data-lucide="phone" aria-hidden="true"></i></a>
+      <a href="https://www.instagram.com/cafedograocafeteria/" target="_blank" rel="noopener" aria-label="Instagram"><i data-lucide="instagram" aria-hidden="true"></i></a>
+      <span class="footer__copy">© 2026 Café do Grão</span>
+    </div>
+  </div>
+</footer>
+
+<script src="https://unpkg.com/lucide@0.469.0/dist/umd/lucide.min.js"></script>
+<script>
+  /* Ícones Lucide — traço 1.75, pontas arredondadas (padrão do design system). */
+  if (window.lucide) {
+    lucide.createIcons({ attrs: { width: 18, height: 18, 'stroke-width': 1.75 } });
+  }
+
+  var video = document.getElementById('heroVideo');
+  var calm = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+  /* Respeita quem pediu menos movimento: congela o vídeo no pôster. */
+  function applyMotionPreference() {
+    if (!video) return;
+    if (calm.matches) { video.pause(); video.removeAttribute('autoplay'); }
+    else { var p = video.play(); if (p && p.catch) p.catch(function(){}); }
+  }
+  applyMotionPreference();
+  calm.addEventListener('change', applyMotionPreference);
+
+  /* Não gasta bateria nem banda com o vídeo fora da tela. */
+  if (video && 'IntersectionObserver' in window) {
+    new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (calm.matches) return;
+        if (e.isIntersecting) { var p = video.play(); if (p && p.catch) p.catch(function(){}); }
+        else { video.pause(); }
+      });
+    }, { threshold: 0.1 }).observe(video);
+  }
+</script>
+</body>
+</html>
